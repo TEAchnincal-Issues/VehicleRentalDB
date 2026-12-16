@@ -2,15 +2,15 @@
 CREATE VIEW Payment_Details_View AS
 SELECT
     p.Payment_ID,
-    p.Booking_ID,
-    b.User_ID,
-    b.Vehicle_ID,
+    p.booking_id,
+    b.user_id,
+    b.vehicle_id,
     p.amount,
-    b.Total_Cost,
+    b.total_cost,
     p.payment_date,
     p.payment_method,
     p.payment_status,
-    b.Booking_Status
+    b.booking_status
 FROM Payment p
 INNER JOIN Booking b
     ON p.Booking_ID = b.Booking_ID;
@@ -22,9 +22,9 @@ GO
 -- Above Average Ratings — SUBQUERY + AVG
 SELECT
     Review_ID,
-    User_ID,
-    Vehicle_ID,
-    Booking_ID,
+    user_id,
+    vehicle_id,
+    booking_id,
     rating,
     comment,
     review_date
@@ -38,13 +38,13 @@ GO
 -- Vehicle Rental Duration — DATEDIFF + ORDER BY
 SELECT
     Booking_ID,
-    User_ID,
-    Vehicle_ID,
-    Start_DateTime,
-    End_DateTime,
-    DATEDIFF(DAY, Start_DateTime, End_DateTime) AS Rental_Duration_Days,
-    Booking_Status,
-    Total_Cost
+    user_id,
+    vehicle_id,
+    start_datetime,
+    end_datetime,
+    DATEDIFF(DAY, start_datetime, end_datetime) AS Rental_Duration_Days,
+    booking_status,
+    total_cost
 FROM Booking
 ORDER BY Rental_Duration_Days DESC;
 GO
